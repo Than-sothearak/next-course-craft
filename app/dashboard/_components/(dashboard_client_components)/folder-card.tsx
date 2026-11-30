@@ -60,6 +60,7 @@ export function FolderCard({
               open={open}
               onOpenChange={setOpen}
               title="Folder settings"
+              placement="auto"
               triggerLabel={`Manage ${folder.name}`}
               trigger={<MoreHorizontal size={18} aria-hidden="true" />}
               disabled={unavailable}

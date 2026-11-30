@@ -87,9 +87,11 @@ describe("course card actions", () => {
     expect(menu?.getAttribute("data-state")).toBe("closed");
 
     const trigger = container.querySelector<HTMLButtonElement>('button[aria-haspopup="dialog"]')!;
+    vi.spyOn(trigger, "getBoundingClientRect").mockReturnValue(new DOMRect(600, 100, 32, 32));
     act(() => trigger.click());
     expect(trigger.getAttribute("aria-expanded")).toBe("true");
     const dialog = document.querySelector<HTMLElement>('[data-card-popover][data-state="open"]')!;
+    expect(dialog.style.top).toBe("140px");
     expect(dialog.textContent).toContain("Course settings");
     expect(dialog.parentElement).toBe(document.body);
     expect(dialog.getAttribute("aria-modal")).toBe("false");

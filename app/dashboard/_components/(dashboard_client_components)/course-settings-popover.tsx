@@ -25,6 +25,7 @@ export function CourseSettingsPopover({ course, data, disabled, busy, error, onS
       open={open}
       onOpenChange={setOpen}
       title="Course settings"
+      placement="auto"
       triggerLabel={`Manage ${course.title}`}
       trigger={<MoreHorizontal size={18} aria-hidden="true" />}
       disabled={unavailable}

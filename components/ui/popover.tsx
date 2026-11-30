@@ -21,7 +21,7 @@ export function Popover({ open: controlledOpen, onOpenChange, title, triggerLabe
   busy?: boolean;
   portalTarget?: Element | null;
   anchorElement?: Element | null;
-  placement?: "center" | "side" | "bottom" | "top";
+  placement?: "center" | "side" | "bottom" | "top" | "auto";
   ownerId?: string;
   layer?: number;
   initialFocusSelector?: string;
@@ -44,7 +44,7 @@ export function Popover({ open: controlledOpen, onOpenChange, title, triggerLabe
   const panelRef = useRef<HTMLElement>(null);
   const bodyRef = useRef<HTMLDivElement>(null);
   const { present, close, cancelMouseLeave, scheduleMouseLeave } = usePopupBehavior({ open, onOpenChange: changeOpen, panelRef, triggerRef, id, busy, closeOnMouseLeave });
-  const [position, setPosition] = useState<{ left: number; top: number; maxHeight: number } | null>(null);
+  const [position, setPosition] = useState<{ left: number; top: number; maxHeight: number; maxWidth?: number } | null>(null);
 
   useLayoutEffect(() => {
     if (!open || !present) return;
@@ -59,6 +59,29 @@ export function Popover({ open: controlledOpen, onOpenChange, title, triggerLabe
       const offsetLeft = viewport?.offsetLeft ?? 0;
       const offsetTop = viewport?.offsetTop ?? 0;
       const anchor = (anchorElement ?? triggerElement).getBoundingClientRect();
+      if (placement === "auto") {
+        const gutter = 12;
+        const gap = 8;
+        const maxWidth = Math.max(0, width - gutter * 2);
+        const viewportHeight = Math.max(0, height - gutter * 2);
+        const body = bodyRef.current;
+        // Include overflow so a previously constrained panel can grow after a resize.
+        const contentHeight = Math.min(560, panel.offsetHeight + Math.max(0, (body?.scrollHeight ?? 0) - (body?.clientHeight ?? 0)));
+        const spaceBelow = Math.max(0, offsetTop + height - gutter - anchor.bottom - gap);
+        const spaceAbove = Math.max(0, anchor.top - gap - offsetTop - gutter);
+        const above = contentHeight > spaceBelow && (contentHeight <= spaceAbove || spaceAbove > spaceBelow);
+        const availableHeight = above ? spaceAbove : spaceBelow;
+        const maxHeight = Math.min(560, viewportHeight, availableHeight || viewportHeight);
+        const panelHeight = Math.min(contentHeight, maxHeight);
+        const panelWidth = Math.min(panel.offsetWidth, maxWidth);
+        setPosition({
+          left: Math.max(offsetLeft + gutter, Math.min(anchor.right - panelWidth, offsetLeft + width - panelWidth - gutter)),
+          top: Math.max(offsetTop + gutter, Math.min(above ? anchor.top - gap - panelHeight : anchor.bottom + gap, offsetTop + height - gutter - panelHeight)),
+          maxHeight,
+          maxWidth,
+        });
+        return;
+      }
       const maxHeight = Math.min(560, height - 24);
       const panelHeight = Math.min(panel.offsetHeight, maxHeight);
       const below = anchor.bottom + 8;

@@ -42,6 +42,78 @@ describe("shared popup behavior", () => {
   }
   const panel = () => document.querySelector<HTMLElement>('[data-ui-popover][data-state="open"]')!;
 
+  it.each([
+    { name: "below the trigger", x: 700, y: 80, height: 280, width: 1000, top: 120, left: 412, maxHeight: 560 },
+    { name: "above a bottom-row trigger", x: 700, y: 720, height: 280, width: 1000, top: 432, left: 412, maxHeight: 560 },
+    { name: "in the larger space below", x: 700, y: 350, height: 560, width: 1000, top: 390, left: 412, maxHeight: 398 },
+    { name: "in the larger space above", x: 700, y: 450, height: 560, width: 1000, top: 12, left: 412, maxHeight: 430 },
+    { name: "inside the left edge", x: 4, y: 80, height: 280, width: 1000, top: 120, left: 12, maxHeight: 560 },
+    { name: "inside the right edge", x: 990, y: 80, height: 280, width: 1000, top: 120, left: 668, maxHeight: 560 },
+    { name: "inside a narrow viewport", x: 210, y: 80, height: 280, width: 260, top: 120, left: 12, maxHeight: 560 },
+  ])("places automatic popups $name", ({ x, y, height, width, top, left, maxHeight }) => {
+    vi.stubGlobal("innerWidth", width);
+    vi.stubGlobal("innerHeight", 800);
+    vi.spyOn(HTMLElement.prototype, "offsetWidth", "get").mockReturnValue(320);
+    vi.spyOn(HTMLElement.prototype, "offsetHeight", "get").mockReturnValue(height);
+    const trigger = render({ placement: "auto" });
+    vi.spyOn(trigger, "getBoundingClientRect").mockReturnValue(new DOMRect(x, y, 32, 32));
+    act(() => trigger.click());
+    expect(panel().style.top).toBe(`${top}px`);
+    expect(panel().style.left).toBe(`${left}px`);
+    expect(panel().style.maxHeight).toBe(`${maxHeight}px`);
+    expect(panel().style.maxWidth).toBe(`${width - 24}px`);
+    expect(panel().querySelector('[data-popover-body]')?.className).toContain("overflow-y-auto");
+  });
+
+  it("repositions on scroll and restores room for overflowing content after a resize", () => {
+    vi.stubGlobal("innerWidth", 1000);
+    vi.stubGlobal("innerHeight", 400);
+    let renderedHeight = 500;
+    let bodyHeight = 440;
+    vi.spyOn(HTMLElement.prototype, "offsetWidth", "get").mockReturnValue(320);
+    vi.spyOn(HTMLElement.prototype, "offsetHeight", "get").mockImplementation(() => renderedHeight);
+    vi.spyOn(HTMLElement.prototype, "scrollHeight", "get").mockReturnValue(440);
+    vi.spyOn(HTMLElement.prototype, "clientHeight", "get").mockImplementation(() => bodyHeight);
+    const trigger = render({ placement: "auto" });
+    const anchor = vi.spyOn(trigger, "getBoundingClientRect").mockReturnValue(new DOMRect(700, 160, 32, 32));
+    act(() => trigger.click());
+    expect(panel().style.top).toBe("200px");
+    expect(panel().style.maxHeight).toBe("188px");
+
+    renderedHeight = 188;
+    bodyHeight = 128;
+    vi.stubGlobal("innerHeight", 800);
+    act(() => window.dispatchEvent(new Event("resize")));
+    expect(panel().style.top).toBe("200px");
+    expect(panel().style.maxHeight).toBe("560px");
+
+    renderedHeight = 500;
+    bodyHeight = 440;
+    anchor.mockReturnValue(new DOMRect(700, 720, 32, 32));
+    act(() => window.dispatchEvent(new Event("scroll")));
+    expect(panel().style.top).toBe("212px");
+  });
+
+  it("follows the visible viewport when zoom or the mobile keyboard changes its bounds", () => {
+    const viewport = Object.assign(new EventTarget(), { width: 360, height: 400, offsetLeft: 100, offsetTop: 200 });
+    vi.stubGlobal("visualViewport", viewport);
+    vi.spyOn(HTMLElement.prototype, "offsetWidth", "get").mockReturnValue(320);
+    vi.spyOn(HTMLElement.prototype, "offsetHeight", "get").mockReturnValue(280);
+    const trigger = render({ placement: "auto" });
+    vi.spyOn(trigger, "getBoundingClientRect").mockReturnValue(new DOMRect(400, 250, 32, 32));
+    act(() => trigger.click());
+    expect(panel().style.left).toBe("112px");
+    expect(panel().style.top).toBe("290px");
+    expect(panel().style.maxWidth).toBe("336px");
+    viewport.height = 250;
+    act(() => viewport.dispatchEvent(new Event("resize")));
+    expect(panel().style.maxHeight).toBe("148px");
+    expect(panel().style.top).toBe("290px");
+    viewport.offsetLeft = 200;
+    act(() => viewport.dispatchEvent(new Event("scroll")));
+    expect(panel().style.left).toBe("212px");
+  });
+
   it.each(["settings", "menu", "panel"] as const)("retains the %s popup during fade-out and restores focus on Escape", (variant) => {
     const trigger = render({ variant });
     act(() => trigger.click());
