@@ -4,7 +4,9 @@ import type { FormEvent } from "react";
 import { BookOpenText, Presentation, X } from "lucide-react";
 import type { DashboardData } from "@/lib/dashboard/types";
 import { Button } from "@/components/ui/button";
+import { Badge } from "@/components/ui/badge";
 import { Input } from "@/components/ui/input";
+import { Radio } from "@/components/ui/radio";
 import { Select } from "@/components/ui/select";
 import { ModalOverlay, ModalPanel, ModalPresence } from "@/components/ui/modal-presence";
 
@@ -183,26 +185,29 @@ export function DashboardDialogs({
               ) : (
                 <fieldset>
                   <legend className="mb-2 text-sm font-medium text-slate-700">Course template</legend>
-                  <div className="grid grid-cols-2 gap-3">
-                    <label className="group flex min-h-44 cursor-pointer flex-col rounded-2xl border border-slate-200 bg-white p-3.5 transition-colors hover:border-indigo-300 hover:bg-indigo-50/40 focus-within:ring-2 focus-within:ring-indigo-500 has-[:checked]:border-indigo-500 has-[:checked]:bg-indigo-50 has-[:checked]:shadow-sm sm:p-4">
-                      <span className="flex items-start justify-between gap-2">
-                        <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-slate-100 text-slate-600 group-has-[:checked]:bg-indigo-600 group-has-[:checked]:text-white">
+                  <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+                    <label className="group flex min-h-40 cursor-pointer flex-col rounded-2xl border border-slate-200 bg-white p-4 transition-all hover:border-indigo-300 hover:shadow-sm focus-within:ring-2 focus-within:ring-indigo-500 has-[:checked]:border-indigo-500 has-[:checked]:bg-indigo-50/70 has-[:checked]:shadow-sm">
+                      <span className="flex items-start justify-between gap-3">
+                        <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-slate-100 text-slate-600 transition-colors group-has-[:checked]:bg-indigo-600 group-has-[:checked]:text-white">
                           <BookOpenText size={21} aria-hidden="true" />
                         </span>
-                        <input type="radio" name="courseLayout" value="standard" defaultChecked className="size-4 shrink-0 accent-indigo-600" />
+                        <Radio name="courseLayout" value="standard" defaultChecked aria-label="Standard course" />
                       </span>
-                      <span className="mt-4 block text-sm font-semibold leading-tight text-slate-900">Standard course</span>
+                      <span className="mt-5 block text-sm font-semibold leading-tight text-slate-900">Standard course</span>
                       <span className="mt-1 block text-xs leading-5 text-slate-500">Scrollable lessons with interactive blocks.</span>
                     </label>
-                    <label className="group flex min-h-44 cursor-pointer flex-col rounded-2xl border border-slate-200 bg-white p-3.5 transition-colors hover:border-indigo-300 hover:bg-indigo-50/40 focus-within:ring-2 focus-within:ring-indigo-500 has-[:checked]:border-indigo-500 has-[:checked]:bg-indigo-50 has-[:checked]:shadow-sm sm:p-4">
-                      <span className="flex items-start justify-between gap-2">
-                        <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-slate-100 text-slate-600 group-has-[:checked]:bg-indigo-600 group-has-[:checked]:text-white">
+                    <label className="group relative flex min-h-40 cursor-pointer flex-col overflow-hidden rounded-2xl border border-violet-200 bg-gradient-to-br from-violet-50 via-white to-indigo-50 p-4 transition-all hover:border-violet-300 hover:shadow-sm focus-within:ring-2 focus-within:ring-indigo-500 has-[:checked]:border-indigo-500 has-[:checked]:from-indigo-50 has-[:checked]:to-violet-50 has-[:checked]:shadow-sm">
+                      <span className="flex items-start justify-between gap-3">
+                        <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-violet-100 text-violet-700 transition-colors group-has-[:checked]:bg-indigo-600 group-has-[:checked]:text-white">
                           <Presentation size={21} aria-hidden="true" />
                         </span>
-                        <input type="radio" name="courseLayout" value="slides" className="size-4 shrink-0 accent-indigo-600" />
+                        <span className="flex items-center gap-2">
+                          <Badge variant="secondary" className="bg-violet-100 text-violet-800">Beta</Badge>
+                          <Radio name="courseLayout" value="slides" aria-label="Slide interactive presentation (Beta)" />
+                        </span>
                       </span>
-                      <span className="mt-4 block text-sm font-semibold leading-tight text-slate-900">Slide interactive presentation</span>
-                      <span className="mt-1 block text-xs leading-5 text-slate-500">16:9 slides with interactive blocks and navigation.</span>
+                      <span className="mt-5 block text-sm font-semibold leading-tight text-slate-900">Slide interactive presentation</span>
+                      <span className="mt-1 block text-xs leading-5 text-slate-600">Build 16:9 slides with interactive blocks and navigation.</span>
                     </label>
                   </div>
                 </fieldset>

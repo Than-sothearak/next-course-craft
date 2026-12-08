@@ -10,7 +10,7 @@ import { SlideHeaderBackground } from "@/app/courses/[courseId]/_components/slid
 import { MediaLibraryDialog } from "@/app/courses/[courseId]/edit/_components/media-library-dialog";
 import { ColorPicker } from "@/components/ui/color-picker";
 import { backgroundPaint, textPaint } from "@/lib/color";
-import { courseThemeFontFamilies, courseThemeFontFamilyIds } from "@/lib/editor/theme";
+import { courseThemeFontFamilies, courseThemeFontFamilyIds, courseThemeFontFamilyLabels } from "@/lib/editor/theme";
 import { SlideNumberSettingInput } from "./slide-number-setting-input";
 
 export function SlideHeaderControls({ master, courseId, onChange }: { master: SlideMaster; courseId: string; onChange: (master: SlideMaster) => void }) {
@@ -35,7 +35,7 @@ export function SlideHeaderControls({ master, courseId, onChange }: { master: Sl
     </div>
     {!legacyBackground && master.header?.backgroundColor && <Button variant="ghost" size="sm" onClick={() => update({ backgroundColor: undefined })}>Use theme header background</Button>}
     <div className="grid grid-cols-2 gap-2">
-      <label className="text-xs text-slate-600">Title font<Select aria-label="Header font family" value={header.fontFamily ?? ""} className="mt-1" onChange={(event) => update({ fontFamily: event.target.value ? event.target.value as SlideHeader["fontFamily"] : undefined })}><option value="">Course font</option>{courseThemeFontFamilyIds.map((id) => <option key={id} value={id}>{id}</option>)}</Select></label>
+      <label className="text-xs text-slate-600">Title font<Select aria-label="Header font family" value={header.fontFamily ?? ""} className="mt-1" onChange={(event) => update({ fontFamily: event.target.value ? event.target.value as SlideHeader["fontFamily"] : undefined })}><option value="">Course font</option>{courseThemeFontFamilyIds.map((id) => <option key={id} value={id}>{courseThemeFontFamilyLabels[id]}</option>)}</Select></label>
       <label className="text-xs text-slate-600">Title size (px)<SlideNumberSettingInput aria-label="Header font size" min={12} max={72} value={header.fontSize} className="mt-1" onValueChange={(fontSize) => update({ fontSize })} /></label>
     </div>
     <div className="flex gap-3 text-xs text-slate-600">

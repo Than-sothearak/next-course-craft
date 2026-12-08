@@ -1,4 +1,4 @@
-import { courseThemeFontFamilies, courseThemeFontFamilyIds } from "./theme";
+import { courseThemeFontFamilies, courseThemeFontFamilyIds, courseThemeFontFamilyLabels } from "./theme";
 
 export function normalizeTextFontFamily(value: unknown) {
   if (typeof value !== "string") return null;
@@ -6,11 +6,7 @@ export function normalizeTextFontFamily(value: unknown) {
   return courseThemeFontFamilyIds.find((id) => id === value || courseThemeFontFamilies[id].replaceAll(/["']/g, "").toLowerCase() === normalized) ?? null;
 }
 
-export const textFontFamilyLabels = {
-  sans: "Sans serif", serif: "Serif", rounded: "Rounded",
-  "noto-sans-khmer": "Noto Sans Khmer", battambang: "Battambang",
-  "kantumruy-pro": "Kantumruy Pro", nokora: "Nokora",
-} as const;
+export const textFontFamilyLabels = courseThemeFontFamilyLabels;
 
 export function normalizeFontSize(value: string | number | null | undefined) {
   if (value === null || value === undefined) return null;

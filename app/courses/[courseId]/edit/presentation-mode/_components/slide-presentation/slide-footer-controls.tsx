@@ -11,7 +11,7 @@ import { createClientId } from "@/lib/client-id";
 import { hasLegacySlideFooterColors, resolveSlideFooter, slideFooterSchema, type SlideFooter, type SlideMaster } from "@/lib/editor/slide-design";
 import { MediaLibraryDialog } from "@/app/courses/[courseId]/edit/_components/media-library-dialog";
 import { ColorPicker } from "@/components/ui/color-picker";
-import { courseThemeFontFamilyIds } from "@/lib/editor/theme";
+import { courseThemeFontFamilyIds, courseThemeFontFamilyLabels } from "@/lib/editor/theme";
 import { SlideNumberSettingInput } from "./slide-number-setting-input";
 import { SlideColorOverlay } from "@/app/courses/[courseId]/_components/slide-presentation/slide-color-overlay";
 
@@ -40,7 +40,7 @@ export function SlideFooterControls({ master, courseId, onChange }: {
     <div className="grid grid-cols-2 gap-2">{([
       { field: "height", label: "Height", min: 48, max: 160 }, { field: "fontSize", label: "Text size", min: 10, max: 24 }, { field: "contentGap", label: "Content gap", min: 0, max: 32 },
     ] as const).map(({ field, label, min, max }) => <label key={field} className="space-y-1 text-xs text-slate-600">{label} (px)<SlideNumberSettingInput aria-label={`Footer ${label.toLowerCase()} (px)`} min={min} max={max} value={footer[field]} onValueChange={(next) => update({ [field]: next })} /></label>)}</div>
-    <label className="block text-xs text-slate-600">Footer font<Select aria-label="Footer font family" value={footer.fontFamily ?? ""} className="mt-1" onChange={(event) => update({ fontFamily: event.target.value ? event.target.value as SlideFooter["fontFamily"] : undefined })}><option value="">Course font</option>{courseThemeFontFamilyIds.map((id) => <option key={id} value={id}>{id}</option>)}</Select></label>
+    <label className="block text-xs text-slate-600">Footer font<Select aria-label="Footer font family" value={footer.fontFamily ?? ""} className="mt-1" onChange={(event) => update({ fontFamily: event.target.value ? event.target.value as SlideFooter["fontFamily"] : undefined })}><option value="">Course font</option>{courseThemeFontFamilyIds.map((id) => <option key={id} value={id}>{courseThemeFontFamilyLabels[id]}</option>)}</Select></label>
     <div className="flex gap-3 text-xs text-slate-600">
       <label className="flex items-center gap-1"><Checkbox aria-label="Footer bold" checked={footer.fontWeight === "bold"} onChange={(event) => update({ fontWeight: event.target.checked ? "bold" : "normal" })} />Bold</label>
       <label className="flex items-center gap-1"><Checkbox aria-label="Footer italic" checked={footer.fontStyle === "italic"} onChange={(event) => update({ fontStyle: event.target.checked ? "italic" : "normal" })} />Italic</label>
