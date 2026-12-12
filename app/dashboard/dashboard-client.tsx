@@ -35,13 +35,11 @@ import { consumeDashboardRefreshPending } from "@/lib/editor/dashboard-refresh";
 type Props = {
   initialData: DashboardData;
   initialError: string | null;
-  userName: string;
 };
 
 export default function DashboardClient({
   initialData,
   initialError,
-  userName,
 }: Props) {
   useDismissDetailsOnOutsideClick();
   const router = useRouter();
@@ -226,75 +224,54 @@ export default function DashboardClient({
 
   return (
     <section className="min-w-0 px-4 py-6 sm:px-8 sm:py-7 lg:px-8 xl:p-4">
-      <div className="flex flex-col justify-between gap-5 sm:flex-row sm:items-end">
-        <div className="min-w-0 flex-1">
-          <h1 className="mt-1 break-words text-2xl font-semibold tracking-tight sm:text-[34px]">
-            Good to see you, {userName.split(" ")[0]}
-          </h1>
-          <p className="mt-2 text-sm text-slate-500">
-            Organize your workspace and pick up where you left off.
-          </p>
-        </div>
-        <div className="flex w-full min-w-0 flex-wrap items-center gap-2 sm:w-auto">
-          <div className="flex w-full min-w-0 flex-wrap items-center gap-2 sm:w-auto lg:hidden">
-            <label className="min-w-0 flex-1 sm:flex-initial">
-              <span className="sr-only">Switch workspace</span>
-              <Select
-                value={filters.workspaceId ?? ""}
-                disabled={disabled}
-                onChange={(event) =>
-                  navigateToWorkspace(event.target.value || null)
-                }
-                className="h-9 w-full max-w-full sm:max-w-52"
-              >
-                <option value="">Personal</option>
-                {data.workspaces.map((workspace) => (
-                  <option key={workspace.id} value={workspace.id}>
-                    {workspace.name}
-                  </option>
-                ))}
-              </Select>
-            </label>
-            {data.permissions?.includes("workspaces.manage") && (
-              <Button
-                type="button"
-                variant="outline"
-                size="sm"
-                disabled={disabled}
-                onClick={() => setWorkspaceDialogMode("create")}
-                aria-label="Create team workspace"
-              >
-                <Plus size={15} />
-                New workspace
-              </Button>
-            )}
-            {data.permissions?.includes("workspaces.manage") &&
-              filters.workspaceId &&
-              (data.workspaceRole === "owner" ||
-                data.workspaceRole === "admin") && (
-                <Button
-                  type="button"
-                  variant="outline"
-                  size="sm"
-                  disabled={disabled}
-                  onClick={() => setWorkspaceDialogMode("manage")}
-                  aria-label="Manage team"
-                >
-                  <Users size={15} />
-                </Button>
-              )}
-          </div>
-          {canCreate && (
-            <DashboardActions
-              disabled={disabled || readOnly}
-              onNewFolder={() => setShowNewFolder(true)}
-              onNewCourse={() => {
-                setGenerateCourseAfterCreate(false);
-                setShowNewCourse(true);
-              }}
-            />
+      <h1 className="sr-only">Dashboard</h1>
+      <div className="mb-4 flex w-full min-w-0 flex-wrap items-center gap-2 lg:hidden">
+        <label className="min-w-0 flex-1 sm:flex-initial">
+          <span className="sr-only">Switch workspace</span>
+          <Select
+            value={filters.workspaceId ?? ""}
+            disabled={disabled}
+            onChange={(event) =>
+              navigateToWorkspace(event.target.value || null)
+            }
+            className="h-9 w-full max-w-full sm:max-w-52"
+          >
+            <option value="">Personal</option>
+            {data.workspaces.map((workspace) => (
+              <option key={workspace.id} value={workspace.id}>
+                {workspace.name}
+              </option>
+            ))}
+          </Select>
+        </label>
+        {data.permissions?.includes("workspaces.manage") && (
+          <Button
+            type="button"
+            variant="outline"
+            size="sm"
+            disabled={disabled}
+            onClick={() => setWorkspaceDialogMode("create")}
+            aria-label="Create team workspace"
+          >
+            <Plus size={15} />
+            New workspace
+          </Button>
+        )}
+        {data.permissions?.includes("workspaces.manage") &&
+          filters.workspaceId &&
+          (data.workspaceRole === "owner" ||
+            data.workspaceRole === "admin") && (
+            <Button
+              type="button"
+              variant="outline"
+              size="sm"
+              disabled={disabled}
+              onClick={() => setWorkspaceDialogMode("manage")}
+              aria-label="Manage team"
+            >
+              <Users size={15} />
+            </Button>
           )}
-        </div>
       </div>
 
       {error && (
@@ -371,7 +348,7 @@ export default function DashboardClient({
         onSubmit={submit}
       />
 
-      <div className="mt-8 flex flex-wrap items-center gap-3 text-sm">
+      <div className="flex flex-wrap items-center gap-3 text-sm">
         <nav
           aria-label="Breadcrumb"
           className="flex w-full min-w-0 items-center gap-1 overflow-x-auto text-slate-500 sm:w-auto sm:flex-1"
@@ -421,6 +398,16 @@ export default function DashboardClient({
             className="pl-9 pr-3"
           />
         </label>
+        {canCreate && (
+          <DashboardActions
+            disabled={disabled || readOnly}
+            onNewFolder={() => setShowNewFolder(true)}
+            onNewCourse={() => {
+              setGenerateCourseAfterCreate(false);
+              setShowNewCourse(true);
+            }}
+          />
+        )}
       </div>
 
       <div className="mt-5 flex flex-wrap items-center justify-between gap-3">

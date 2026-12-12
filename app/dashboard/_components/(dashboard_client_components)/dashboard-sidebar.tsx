@@ -65,7 +65,7 @@ export function DashboardSidebar({
       aria-label="Workspace navigation"
     >
       <div className={mobile ? "flex min-w-0 flex-col gap-1" : "sticky top-16 flex max-h-[calc(100dvh-4rem)] min-h-[calc(100dvh-4rem)] flex-col overflow-y-auto px-3 py-7 xl:px-5"}>
-        <div className="flex items-center justify-between px-3">
+        <div className="flex items-center justify-between pl-3">
           <label
             htmlFor={workspaceSelectId}
             className="text-[11px] font-semibold uppercase tracking-[0.16em] text-slate-400"
@@ -123,7 +123,7 @@ export function DashboardSidebar({
         >
           <BookOpen size={17} aria-hidden="true" /> All courses
         </DashboardLink>
-        <div className="mt-7 flex items-center justify-between px-3">
+        <div className="mt-7 flex items-center justify-between pl-3">
           <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-slate-400">
             Folders
           </p>

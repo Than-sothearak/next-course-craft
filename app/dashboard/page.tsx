@@ -93,8 +93,7 @@ async function DashboardListingSection({
   navigation: Promise<DashboardLoadResult<DashboardNavigation>>;
   listing: Promise<DashboardLoadResult<DashboardListing>>;
 }) {
-  const [user, navigationResult, listingResult] = await Promise.all([
-    getDashboardUser(),
+  const [navigationResult, listingResult] = await Promise.all([
     navigation,
     listing,
   ]);
@@ -102,7 +101,6 @@ async function DashboardListingSection({
     <DashboardClient
       initialData={{ ...listingResult.data, ...navigationResult.data }}
       initialError={listingResult.error ?? navigationResult.error}
-      userName={user.userName}
     />
   );
 }

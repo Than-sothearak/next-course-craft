@@ -209,23 +209,13 @@ export function DashboardContentSkeleton() {
       <div role="status" className="sr-only">
         Loading your folders and courses…
       </div>
-      <div className="flex flex-col justify-between gap-5 sm:flex-row sm:items-end">
-        <div className="min-w-0">
-         
-           <h1 className="mt-1 break-words text-2xl font-semibold tracking-tight sm:text-[34px]">
-            Good to see you, <span> <Skeleton className="h-full w-80 max-w-full" /></span>
-          </h1>
-          <p className="mt-2 text-sm text-slate-500">
-            Organize your workspace and pick up where you left off.
-          </p>
-        </div>
-        <div className="flex shrink-0 gap-2">
-          <Skeleton className="h-10 w-28 rounded-lg" />
-        </div>
+      <div className="mb-4 flex flex-wrap gap-2 lg:hidden">
+        <Skeleton className="h-9 w-full sm:w-52" />
       </div>
-      <div className="mt-8 flex flex-wrap items-center justify-between gap-3">
-        <Skeleton className="h-5 w-32" />
-        <Skeleton className="h-10 w-full sm:w-72" />
+      <div className="flex flex-wrap items-center gap-3">
+        <div className="w-full min-w-0 sm:w-auto sm:flex-1"><Skeleton className="h-5 w-32" /></div>
+        <Skeleton className="h-10 w-full sm:max-w-xs sm:flex-1" />
+        <Skeleton className="h-10 w-28 rounded-lg" />
       </div>
       <div className="mt-5 flex flex-wrap items-center justify-between gap-3">
         <Skeleton className="h-4 w-32" />

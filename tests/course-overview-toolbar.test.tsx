@@ -6,8 +6,8 @@ import { defaultCourseNavigationMode } from "../lib/editor/navigation";
 import { defaultCourseTheme } from "../lib/editor/theme";
 
 vi.mock("@/app/dashboard/_components/dashboard-navbar", () => ({
-  DashboardNavbar: ({ primaryAction }: { primaryAction: React.ReactNode }) => (
-    <header>{primaryAction}</header>
+  DashboardNavbar: ({ actions, primaryAction }: { actions?: React.ReactNode; primaryAction: React.ReactNode }) => (
+    <header>{actions}{primaryAction}</header>
   ),
 }));
 
@@ -26,7 +26,6 @@ function renderToolbar(slideCourse: boolean) {
     canGenerate: false,
     canPublish: false,
     onBack: vi.fn(),
-    onForward: vi.fn(),
     onUndo: vi.fn(),
     onRedo: vi.fn(),
     onGenerate: vi.fn(),
@@ -37,6 +36,13 @@ function renderToolbar(slideCourse: boolean) {
 }
 
 describe("course overview edit history actions", () => {
+  it.each([false, true])("omits navbar back and forward buttons (slideCourse: %s)", (slideCourse) => {
+    const markup = renderToolbar(slideCourse);
+
+    expect(markup).not.toContain('aria-label="Back"');
+    expect(markup).not.toContain('aria-label="Forward"');
+  });
+
   it("shows undo and redo for Standard mode", () => {
     const markup = renderToolbar(false);
 

@@ -88,7 +88,7 @@ describe("dashboard loading and shared controls", () => {
   function render(initialFilters = filters, initialData = data) {
     act(() => root.render(<DashboardProvider key={dashboardQueryKey(initialFilters)} initialFilters={initialFilters}>
       <DashboardNavigationClient initialNavigation={initialData} initialError={null} />
-      <DashboardClient initialData={initialData} initialError={null} userName="Test Author" />
+      <DashboardClient initialData={initialData} initialError={null} />
     </DashboardProvider>));
   }
 
@@ -313,6 +313,16 @@ describe("dashboard loading and shared controls", () => {
     expect(container.querySelector('[role="tree"]')?.textContent).toContain("New folder");
     act(() => vi.advanceTimersByTime(150));
     expect(container.querySelector('[role="dialog"]')).toBeNull();
+  });
+
+  it("places New course beside search without the welcome heading", () => {
+    render();
+    const search = container.querySelector<HTMLInputElement>('input[placeholder="Search courses and folders"]')!;
+    const toolbar = search.closest("label")!.parentElement!;
+    expect(toolbar.querySelector("nav[aria-label='Breadcrumb']")).not.toBeNull();
+    expect([...toolbar.querySelectorAll("button")].some((button) => button.textContent?.includes("New course"))).toBe(true);
+    expect(container.textContent).not.toContain("Good to see you");
+    expect(container.textContent).not.toContain("Organize your workspace");
   });
 
   it("redirects a newly created course to its editor", async () => {

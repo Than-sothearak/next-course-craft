@@ -241,7 +241,6 @@ export function EditorClient({
       navigateBack={navigateBack}
       backToCourse={backToCourse}
       setActiveLessonId={setActiveLessonId}
-      onForward={() => router.forward()}
       openPreview={openPreview}
       runServerMutation={runServerMutation}
       generationSession={generation.session}

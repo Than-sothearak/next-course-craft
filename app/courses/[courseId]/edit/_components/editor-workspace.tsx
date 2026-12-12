@@ -74,7 +74,6 @@ type EditorWorkspaceProps = {
   navigateBack: () => void;
   backToCourse: () => void;
   setActiveLessonId: (id: string | null) => void;
-  onForward: () => void;
   openPreview: () => void;
   runServerMutation: ReturnType<typeof useEditorDraft>["runServerMutation"];
   generationSession: GenerationSessionSnapshot | null;
@@ -124,7 +123,6 @@ export function EditorWorkspace({
   navigateBack,
   backToCourse,
   setActiveLessonId,
-  onForward,
   openPreview,
   runServerMutation,
   generationSession,
@@ -260,7 +258,6 @@ export function EditorWorkspace({
           }
           publishDisabledReason={publishDisabledReason}
           onBack={navigateBack}
-          onForward={() => onForward()}
           onUndo={undo}
           onRedo={redo}
           onGenerate={onGenerate}

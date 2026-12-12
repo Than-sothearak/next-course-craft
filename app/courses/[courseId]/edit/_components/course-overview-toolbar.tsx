@@ -1,7 +1,7 @@
 "use client";
 
 import type { ReactNode } from "react";
-import { ArrowLeft, ArrowRight, Eye, Redo2, Sparkles, Undo2 } from "lucide-react";
+import { Eye, Redo2, Sparkles, Undo2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { PublishMenu } from "@/components/publish-menu";
 import { DashboardNavbar } from "@/app/dashboard/_components/dashboard-navbar";
@@ -25,7 +25,6 @@ type CourseOverviewToolbarProps = {
   canPublish: boolean;
   publishDisabledReason?: string;
   onBack: () => void;
-  onForward: () => void;
   onUndo: () => void;
   onRedo: () => void;
   onGenerate: () => void;
@@ -49,7 +48,6 @@ export function CourseOverviewToolbar({
   canPublish,
   publishDisabledReason,
   onBack,
-  onForward,
   onUndo,
   onRedo,
   onGenerate,
@@ -62,30 +60,6 @@ export function CourseOverviewToolbar({
       permissions={globalPermissions}
       userName={userName}
       onHomeClick={onBack}
-      actions={
-        <>
-          <Button
-            type="button"
-            variant="ghost"
-            size="icon"
-            onClick={onBack}
-            aria-label="Back"
-            title="Back"
-          >
-            <ArrowLeft size={17} />
-          </Button>
-          <Button
-            type="button"
-            variant="ghost"
-            size="icon"
-            onClick={onForward}
-            aria-label="Forward"
-            title="Forward"
-          >
-            <ArrowRight size={17} />
-          </Button>
-        </>
-      }
       primaryAction={
         <div role="group" aria-label="Course editor actions" className="flex items-center gap-1">
           {saveStatus}
