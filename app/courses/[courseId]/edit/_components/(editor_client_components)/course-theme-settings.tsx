@@ -6,9 +6,16 @@ import { Button } from "@/components/ui/button";
 import { ColorPicker } from "@/components/ui/color-picker";
 import { SettingsSection, SettingsSectionActions, SettingsSectionsProvider } from "@/components/ui/settings-section";
 import { Popover } from "@/components/ui/popover";
-import { courseThemeFontFamilies, courseThemePresets, createCourseThemePreset, defaultCourseTheme, type CourseTheme } from "@/lib/editor/theme";
+import { courseThemeFontFamilies, courseThemeFontFamilyLabels, courseThemePresets, createCourseThemePreset, defaultCourseTheme, type CourseTheme } from "@/lib/editor/theme";
 import { CourseCoverSettings } from "./(course_theme_settings_components)/course-cover-settings";
 import { CourseTypographySettings } from "./(course_theme_settings_components)/course-typography-settings";
+
+const themeFontGroups = [
+  { label: "Sans serif", ids: ["sans", "system-ui", "rounded", "verdana", "tahoma"] },
+  { label: "Serif", ids: ["serif", "palatino"] },
+  { label: "Monospace", ids: ["courier-new"] },
+  { label: "Khmer fonts", ids: ["noto-sans-khmer", "battambang", "kantumruy-pro", "nokora"] },
+] as const;
 
 export function CourseThemeSettings({ theme, onChange, courseId, courseTitle, compact = false }: {
   theme: CourseTheme;
@@ -37,7 +44,9 @@ export function CourseThemeSettings({ theme, onChange, courseId, courseTitle, co
           </SettingsSection>
           <SettingsSection title="Typography" icon={Type}>
             <label className="block space-y-1 text-slate-600">Font family<Select aria-label="Course typography" value={theme.fontFamily} onChange={(event) => onChange({ ...theme, fontFamily: event.target.value as CourseTheme["fontFamily"] })} className="h-9">
-              <option value="sans">System sans</option><option value="serif">Serif</option><option value="rounded">Rounded</option><optgroup label="Khmer fonts"><option value="noto-sans-khmer">Noto Sans Khmer</option><option value="battambang">Battambang</option><option value="kantumruy-pro">Kantumruy Pro</option><option value="nokora">Nokora</option></optgroup>
+              {themeFontGroups.map((group) => <optgroup key={group.label} label={group.label}>
+                {group.ids.map((id) => <option key={id} value={id}>{courseThemeFontFamilyLabels[id]}</option>)}
+              </optgroup>)}
             </Select></label>
             <div className="rounded-lg bg-slate-50 p-3" style={{ fontFamily: courseThemeFontFamilies[theme.fontFamily] }}><p className="text-lg font-semibold">A new way to learn</p><p lang="km" className="mt-1 text-sm text-slate-500" style={{ fontFamily: courseThemeFontFamilies[theme.fontFamily] }}>សូមមើលគំរូអក្សរខ្មែរ និងពាក្យ Lab។</p></div>
           </SettingsSection>

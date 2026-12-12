@@ -3,14 +3,9 @@
 import { Checkbox } from "@/components/ui/checkbox";
 import { ColorPicker } from "@/components/ui/color-picker";
 import { Select } from "@/components/ui/select";
-import { courseThemeFontFamilyIds } from "@/lib/editor/theme";
+import { courseThemeFontFamilyIds, courseThemeFontFamilyLabels } from "@/lib/editor/theme";
 import type { SlideTypography } from "@/lib/editor/slide-design";
 import { SlideNumberSettingInput } from "./slide-number-setting-input";
-
-const familyLabels: Record<(typeof courseThemeFontFamilyIds)[number], string> = {
-  sans: "Sans serif", serif: "Serif", rounded: "Rounded", "noto-sans-khmer": "Noto Sans Khmer",
-  battambang: "Battambang", "kantumruy-pro": "Kantumruy Pro", nokora: "Nokora",
-};
 
 export function SlideTypographyControls({ label, value, onChange, sizeRange = [10, 120] }: {
   label: string;
@@ -23,7 +18,7 @@ export function SlideTypographyControls({ label, value, onChange, sizeRange = [1
     <div className="grid grid-cols-2 gap-2">
       <label className="text-xs text-slate-600">Font family<Select aria-label={`${label} font family`} value={value.fontFamily ?? ""} className="mt-1" onChange={(event) => update({ fontFamily: event.target.value ? event.target.value as SlideTypography["fontFamily"] : undefined })}>
         <option value="">Course font</option>
-        {courseThemeFontFamilyIds.map((id) => <option key={id} value={id}>{familyLabels[id]}</option>)}
+        {courseThemeFontFamilyIds.map((id) => <option key={id} value={id}>{courseThemeFontFamilyLabels[id]}</option>)}
       </Select></label>
       <label className="text-xs text-slate-600">Font size (px)<SlideNumberSettingInput aria-label={`${label} font size`} min={sizeRange[0]} max={sizeRange[1]} value={value.fontSize} className="mt-1" onValueChange={(fontSize) => update({ fontSize })} /></label>
     </div>

@@ -45,8 +45,11 @@ describe("folder card popover", () => {
     const onSubmit = vi.fn(async (event: FormEvent<HTMLFormElement>) => { event.preventDefault(); });
     const onRequest = vi.fn(async () => {});
     act(() => root.render(<FolderCard folder={folder} data={data} href="/dashboard?folderId=folder-1" disabled={false} busy={false} onSubmit={onSubmit} onRequest={onRequest} />));
-    act(() => container.querySelector<HTMLButtonElement>('button[aria-haspopup="dialog"]')!.click());
+    const trigger = container.querySelector<HTMLButtonElement>('button[aria-haspopup="dialog"]')!;
+    vi.spyOn(trigger, "getBoundingClientRect").mockReturnValue(new DOMRect(600, 100, 32, 32));
+    act(() => trigger.click());
     const panel = document.querySelector<HTMLElement>('[data-card-popover][data-state="open"]')!;
+    expect(panel.style.top).toBe("140px");
     expect(panel.parentElement).toBe(document.body);
     expect(panel.getAttribute("aria-modal")).toBe("false");
     expect([...panel.querySelectorAll("select option")].map((option) => option.getAttribute("value"))).toEqual(["", "folder-2"]);

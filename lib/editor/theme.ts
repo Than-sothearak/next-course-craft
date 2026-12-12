@@ -16,11 +16,31 @@ export const courseThemeFontFamilyIds = [
   "sans",
   "serif",
   "rounded",
+  "system-ui",
+  "verdana",
+  "tahoma",
+  "palatino",
+  "courier-new",
   "noto-sans-khmer",
   "battambang",
   "kantumruy-pro",
   "nokora",
 ] as const;
+
+export const courseThemeFontFamilyLabels: Record<(typeof courseThemeFontFamilyIds)[number], string> = {
+  sans: "Sans serif",
+  serif: "Serif",
+  rounded: "Rounded",
+  "system-ui": "System UI",
+  verdana: "Verdana",
+  tahoma: "Tahoma",
+  palatino: "Palatino",
+  "courier-new": "Courier New",
+  "noto-sans-khmer": "Noto Sans Khmer",
+  battambang: "Battambang",
+  "kantumruy-pro": "Kantumruy Pro",
+  nokora: "Nokora",
+};
 
 export const courseTypographySchema = z.object({
   titleSize: z.number().int().min(12).max(96).optional(),
@@ -80,6 +100,11 @@ export const courseThemeFontFamilies: Record<CourseTheme["fontFamily"], string> 
   sans: "Arial, Helvetica, 'Noto Sans Khmer', sans-serif",
   serif: "Georgia, 'Nokora', 'Noto Sans Khmer', 'Times New Roman', serif",
   rounded: "'Trebuchet MS', 'Noto Sans Khmer', Arial, sans-serif",
+  "system-ui": "system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans Khmer', sans-serif",
+  verdana: "Verdana, Geneva, 'Noto Sans Khmer', sans-serif",
+  tahoma: "Tahoma, Geneva, 'Noto Sans Khmer', sans-serif",
+  palatino: "'Palatino Linotype', 'Book Antiqua', Palatino, 'Nokora', serif",
+  "courier-new": "'Courier New', Courier, 'Noto Sans Khmer', monospace",
   "noto-sans-khmer": "'Noto Sans Khmer', Arial, Helvetica, sans-serif",
   battambang: "Battambang, Arial, Helvetica, sans-serif",
   "kantumruy-pro": "'Kantumruy Pro', Arial, Helvetica, sans-serif",

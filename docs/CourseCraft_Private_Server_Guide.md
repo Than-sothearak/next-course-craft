@@ -178,7 +178,8 @@ RUN --mount=type=cache,target=/root/.npm \
     --mount=type=cache,target=/usr/local/share/.cache/yarn \
     --mount=type=cache,target=/root/.local/share/pnpm/store \
     if [ -f package-lock.json ]; then \
-      npm ci --include=dev --no-audit --no-fund; \
+      npm ci --include=dev --no-audit --no-fund \
+        --prefer-offline --fetch-retries=5 --maxsockets=5; \
     elif [ -f yarn.lock ]; then \
       corepack enable yarn && yarn install --frozen-lockfile --production=false; \
     elif [ -f pnpm-lock.yaml ]; then \
@@ -811,6 +812,7 @@ If `mongodump` is absent, install/use compatible MongoDB Database Tools; do not 
 |---|---|
 | `unknown shorthand flag: 'd'` | Use `sudo docker compose up -d --build`, not `docker compose -d --build` |
 | `secret coursecraft_env not found` | Define `app.build.secrets` and top-level `secrets.coursecraft_env` |
+| `npm ci` fails with `network read ETIMEDOUT` | Check registry connectivity from the server and a container using the commands below; retry the build with the existing npm cache |
 | Compose YAML invalid | Spaces, consistent indentation, `sudo docker compose config -q` |
 | `MongoParseError: URI contained empty userinfo section` | Check `MONGO_USER` and `MONGO_PASSWORD` in `.env`; avoid `--env-file .env.production` with this setup |
 | MongoDB authentication fails | Existing DB credentials may differ from `.env`; changes to `.env` do not update existing users |
@@ -831,6 +833,31 @@ If `mongodump` is absent, install/use compatible MongoDB Database Tools; do not 
 | Changes invisible after `git pull` | Run Compose app image rebuild |
 | No Compose file found | `cd /opt/coursecraft/next-course-craft` first |
 | Video upload larger than 100 MB | Cloudflare Free proxied requests have size limits; use chunked/direct object-storage upload design |
+
+### npm dependency download timeouts
+
+An `ETIMEDOUT` during the Docker dependencies stage means an npm network request timed out before the application build ran. Deprecation warnings and npm update notices are separate from this failure.
+
+The Dockerfile uses five npm fetch retries, at most five connections per registry origin, and `--prefer-offline` with the existing BuildKit npm cache. These settings can help with temporary failures; missing packages still require registry access. See the [npm configuration reference](https://docs.npmjs.com/cli/v11/using-npm/config/) for these options.
+
+Run these checks on the deployment server:
+
+```bash
+curl --fail --show-error --connect-timeout 10 --max-time 30 https://registry.npmjs.org/-/ping
+sudo docker run --rm node:24.13.0-slim \
+  npm ping --registry=https://registry.npmjs.org/ --fetch-retries=0 --fetch-timeout=30000
+```
+
+If the host check fails, investigate the server's outbound connection, DNS, firewall, or required proxy. If only the container check fails, investigate Docker networking and the proxy settings available to containers and BuildKit. Successful ping checks establish basic connectivity; they do not prove package downloads will finish. For a persistent failure, use the npm debug log's failed URL to identify the stalled package request.
+
+After updating the Dockerfile, retry from the Compose directory:
+
+```bash
+sudo docker compose --progress plain build app
+sudo docker compose up -d --no-deps app
+```
+
+Run the second command only after the build succeeds. Keep the BuildKit cache so completed downloads can be reused.
 
 ---
 

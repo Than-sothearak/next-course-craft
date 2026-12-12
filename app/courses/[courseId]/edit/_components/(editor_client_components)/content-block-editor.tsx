@@ -75,6 +75,8 @@ export function ContentBlockEditor({
   >(null);
   const settingsButtonRef = useRef<HTMLButtonElement>(null);
   const settingsPanelId = `content-settings-${block.id}`;
+  // Standard settings anchor to the lesson block, outside its content width and padding.
+  const editorClassName = inlineSettings ? "group relative" : "group";
   function selectMedia(asset: MediaLibraryAsset) {
     if (block.type === "image")
       onChange({ ...block, data: { ...block.data, src: asset.fileUrl } });
@@ -187,13 +189,9 @@ export function ContentBlockEditor({
         aria-expanded={editing}
         aria-controls={`content-settings-${block.id}`}
         onClick={() => setEditing((current) => !current)}
-        style={{
-          left: "max(-80px, calc((100% - 100vw) / 2 + 8px))",
-          top: "4px",
-        }}
-        className={`absolute z-40 size-8 rounded-lg border border-slate-200 bg-white text-slate-600 shadow-sm transition-opacity hover:border-indigo-300 hover:bg-indigo-50 hover:text-indigo-700 md:opacity-0 md:group-hover:opacity-100 md:group-focus-within:opacity-100 ${editing ? "md:opacity-100" : ""}`}
+        className={`absolute left-4 top-3 z-40 size-8 rounded-lg border border-slate-200 bg-white text-slate-600 shadow-sm transition-opacity hover:bg-indigo-50 hover:text-indigo-700 opacity-0 group-hover/block-content:opacity-100 group-focus-within/block-content:opacity-100 ${editing ? "opacity-100" : ""}`}
       >
-        <Settings2 size={16} />
+        <Settings2 size={15} />
       </Button>
     );
   }
@@ -238,7 +236,7 @@ export function ContentBlockEditor({
 
   if (block.type === "heading")
     return (
-      <div className="group relative">
+      <div className={editorClassName}>
         {!inlineSettings && settingsButton()}
         {styleSettingsPanel()}
         <HeadingBlockEditor block={block} onChange={onChange} />
@@ -246,7 +244,7 @@ export function ContentBlockEditor({
     );
   if (block.type === "richText")
     return (
-      <div className="group relative">
+      <div className={editorClassName}>
         {!inlineSettings && settingsButton()}
         {styleSettingsPanel()}
         <RichTextBlockEditor
@@ -258,7 +256,7 @@ export function ContentBlockEditor({
     );
   if (block.type === "statement")
     return (
-      <div className="group relative">
+      <div className={editorClassName}>
         {!inlineSettings && settingsButton()}
         {styleSettingsPanel()}
         <StatementContentEditor block={block} onChange={onChange} standardMode={!inlineSettings} />
@@ -309,7 +307,7 @@ export function ContentBlockEditor({
   </>;
 
   return (
-    <div className="group relative">
+    <div className={editorClassName}>
       {!inlineSettings && settingsButton()}
       {(!inlineSettings || (block.type !== "flipCard" && block.type !== "accordion" && block.type !== "processSteps" && block.type !== "timeline" && block.type !== "conceptMap" && block.type !== "databaseSchema")) && <div className="block w-full rounded-md text-left">{preview}</div>}
       {inlineSettings && <div className="mt-3 space-y-3">{settingsContent}</div>}
