@@ -53,6 +53,8 @@ describe("offline packages across storage providers", () => {
     const html = strFromU8(files["index.html"]);
     expect(html).not.toContain("/api/assets/");
     expect(html).not.toContain("s3.example");
+    expect(html).toContain('<script defer src="./assets/export.js"></script>');
+    expect(html).not.toContain('type="module"');
     ids.forEach((id) => expect(html).toContain(`./media/${id}.png`));
     expect(html).toContain(`"scorm12Enabled":${version === "1.2"}`);
     expect(html).toContain(`"scorm2004Enabled":${version === "2004"}`);

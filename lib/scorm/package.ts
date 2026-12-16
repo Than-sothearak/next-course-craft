@@ -182,7 +182,7 @@ async function buildScormPackage({
 <body>
   <div id="export-root"></div>
   <script>window.COURSE_EXPORT_DATA=${scriptSafeJson(courseData)}</script>
-  <script type="module" src="./${jsPath}"></script>
+  <script defer src="./${jsPath}"></script>
 </body>
 </html>`;
   const schemaFiles: ZipFile[] = version === "1.2"
